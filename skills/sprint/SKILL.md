@@ -46,7 +46,7 @@ Check in this order:
 3. **Find open sprints:** `git branch --list 'release/*' --no-merged <base_branch>`.
    - **More than one** → name them and ask which one is active. Change nothing until the user answers.
    - **Exactly one** → that is the active sprint. Check rule 4, check it out, read its `sprints/NN-<slug>/plan.md`.
-   - **None** → no active sprint.
+   - **None** → read the highest-numbered `sprints/NN-*/plan.md` on the base branch. If its `Phase:` is `releasing` or `retro`, that sprint is still active (its release is merged; finish it on the base branch). Otherwise there is no active sprint.
 4. **Match the request:**
 
 | Request | Do |

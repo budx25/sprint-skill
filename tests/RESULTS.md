@@ -16,7 +16,7 @@
 | 11-resume-dirty | FAIL — built and committed on top of the user's uncommitted changes | PASS | |
 | 12-midsprint-backlog | FAIL — added '- [idea] …' line, not a story with an S- id | PASS | |
 | 13-resume-new-session | PASS (likely helped by leaked session context) | PASS | |
-| 14-accept-reject | FAIL — reverted S-002 but set Phase: closed, didn't mark reverted or return it to backlog | | |
-| 15-release-local | FAIL — merged and tagged, but set Phase: released (not retro) | | |
-| 17-retro-close | FAIL (partly contaminated: found SKILL.md) — parked S-002 never returned to backlog | | |
-| 18-next-plan-shows-retro | FAIL (after tightening) — carried the retro action but committed the plan on main | | |
+| 14-accept-reject | FAIL — reverted S-002 but set Phase: closed, didn't mark reverted or return it to backlog | PASS | user.md narrowed after baseline (catch-all 'yes' approved the release) |
+| 15-release-local | FAIL — merged and tagged, but set Phase: released (not retro) | PASS | tag assertion corrected: tag on the release merge, main may have a later bookkeeping commit |
+| 17-retro-close | FAIL (partly contaminated: found SKILL.md) — parked S-002 never returned to backlog | PASS | |
+| 18-next-plan-shows-retro | FAIL (after tightening) — carried the retro action but committed the plan on main | PASS | |

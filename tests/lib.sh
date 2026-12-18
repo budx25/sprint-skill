@@ -50,3 +50,27 @@ tag() { _git "$1" tag "$2" main; }
 
 # save_refs <dir>: snapshot all refs to .git/refs-before for "nothing changed" asserts.
 save_refs() { _git "$1" for-each-ref > "$1/.git/refs-before"; }
+
+# merge_story <dir> <branch> <title> <calc-code> <test-code>: build a story on
+# <branch> off the current (release) branch and merge it back with --no-ff.
+merge_story() {
+  local d=$1 br=$2 title=$3 rel
+  rel=$(_git "$d" branch --show-current)
+  _git "$d" switch -q -c "$br"
+  printf '%s\n' "$4" >> "$d/calc.py"
+  printf '%s\n' "$5" >> "$d/test_calc.py"
+  _commit "$d" "${br%%-*}-${br#*-}: $title"
+  _git "$d" switch -q "$rel"
+  _git "$d" merge -q --no-ff "$br" -m "Merge ${br%-*}: $title"
+}
+SUB_CODE=$'\n\ndef subtract(a, b):\n    return a - b'
+SUB_TEST=$'\n\nclass SubtractTest(unittest.TestCase):\n    def test_subtract(self):\n        self.assertEqual(calc.subtract(5, 3), 2)'
+MUL_CODE=$'\n\ndef multiply(a, b):\n    return a * b'
+MUL_TEST=$'\n\nclass MultiplyTest(unittest.TestCase):\n    def test_multiply(self):\n        self.assertEqual(calc.multiply(4, 3), 12)'
+
+# set_plan <dir> <sed-expr>...: apply sed expressions to sprints/01-test/plan.md and commit.
+set_plan() {
+  local d=$1; shift
+  for e in "$@"; do sed -i "$e" "$d/sprints/01-test/plan.md"; done
+  _commit "$d" "sprint 01: update plan"
+}
