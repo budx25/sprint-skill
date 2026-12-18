@@ -7,7 +7,7 @@ Everything lives in markdown files and git in your project, so you can close the
 ## Install
 
 ```
-/plugin marketplace add <owner>/sprint-skill
+/plugin marketplace add budx25/sprint-skill
 /plugin install sprint@sprint-skill
 ```
 
