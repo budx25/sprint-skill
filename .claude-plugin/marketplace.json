@@ -1,0 +1,11 @@
+{
+  "name": "sprint-skill",
+  "owner": { "name": "<your-name>" },
+  "plugins": [
+    {
+      "name": "sprint",
+      "source": "./",
+      "description": "Run solo, scope-boxed sprints end to end with Claude doing the building."
+    }
+  ]
+}

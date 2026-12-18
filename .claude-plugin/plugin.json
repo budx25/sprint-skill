@@ -1,0 +1,7 @@
+{
+  "name": "sprint",
+  "version": "0.1.0",
+  "description": "Run solo, scope-boxed sprints end to end with Claude doing the building: backlog, plan, build, verify, accept, release, retro.",
+  "license": "MIT",
+  "keywords": ["sprint", "agile", "backlog", "release", "retro", "workflow"]
+}
