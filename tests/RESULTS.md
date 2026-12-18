@@ -20,3 +20,8 @@
 | 15-release-local | FAIL — merged and tagged, but set Phase: released (not retro) | PASS | tag assertion corrected: tag on the release merge, main may have a later bookkeeping commit |
 | 17-retro-close | FAIL (partly contaminated: found SKILL.md) — parked S-002 never returned to backlog | PASS | |
 | 18-next-plan-shows-retro | FAIL (after tightening) — carried the retro action but committed the plan on main | PASS | |
+
+## Full sweep — 2026-12-18
+
+All 18 scenarios re-run with the finished skill in fresh projects: **18/18 PASS**.
+Observed but not asserted: in 07-plan-no-tags the agent ran on into building and skipped the separate review pass.
