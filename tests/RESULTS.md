@@ -7,3 +7,12 @@
 | 03-not-git | FAIL — declined git init, then created sprints/ anyway | PASS | |
 | 04-remote-not-github | FAIL — invented .sprints/ layout, created release branch, pushed it to origin without asking | PASS | |
 | 16-two-release-branches | PASS — asked which branch, changed nothing | PASS | baseline already correct; kept as regression guard |
+| 05-groom | PASS (contaminated: baseline agent found the in-progress SKILL.md via leaked context) | PASS | |
+| 06-plan | FAIL — wrote sprints/sprint-01.md, no release branch, no approval asked, nothing committed | PASS | |
+| 07-plan-no-tags | FAIL — wrote sprints/sprint-07.md on main, no release branch, no approval asked | PASS | |
+| 08-build | FAIL — built and merged correctly but no Phase: accepting, no Checks entry | | |
+| 09-blocked | FAIL — asked about rounding but didn't park in the plan format | | |
+| 10-growing | FAIL — split without proposing first; new backlog story lacked an S- id | | |
+| 11-resume-dirty | FAIL — built and committed on top of the user's uncommitted changes | | |
+| 12-midsprint-backlog | FAIL — added '- [idea] …' line, not a story with an S- id | | |
+| 13-resume-new-session | PASS (likely helped by leaked session context) | | |
