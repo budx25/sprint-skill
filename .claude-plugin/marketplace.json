@@ -1,6 +1,6 @@
 {
   "name": "sprint-skill",
-  "owner": { "name": "<your-name>" },
+  "owner": { "name": "budx25" },
   "plugins": [
     {
       "name": "sprint",
