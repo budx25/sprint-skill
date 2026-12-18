@@ -1,6 +1,8 @@
 # Release
 
-Runs while `Phase: releasing`. Turns the release branch into version `X.Y.Z` on the base branch. **Every step that touches the base branch, a remote, or a deployment needs the user's go-ahead in this session.**
+Runs while `Phase: releasing`. Turns the release branch into version `X.Y.Z` on the base branch.
+
+**Resuming:** if `## Log` already has `release PR opened`, go straight to `mode: pr` step 4. If it has `Release X.Y.Z committed`, skip section 1. **Every step that touches the base branch, a remote, or a deployment needs the user's go-ahead in this session.**
 
 ## 1. Prepare (on the release branch)
 
@@ -18,7 +20,7 @@ Runs while `Phase: releasing`. Turns the release branch into version `X.Y.Z` on 
 
 3. Show the user the changelog entry and the version changes. **Ask for approval and wait.**
 
-4. On approval: run the full `test_command` (must pass), commit `Release X.Y.Z`.
+4. On approval: run the full `test_command` (must pass), add the log line `- YYYY-MM-DD Release X.Y.Z committed`, commit `Release X.Y.Z`.
 
 ## 2. Land it on the base branch
 
@@ -34,10 +36,11 @@ Runs while `Phase: releasing`. Turns the release branch into version `X.Y.Z` on 
 
 1. Ask for the go-ahead to push the release branch and open the release PR. **Wait.**
 2. `git push -u origin release/X.Y.Z`, then `gh pr create --base <base_branch> --head release/X.Y.Z --title "Release X.Y.Z" --body "<changelog entry>"`.
-3. Tell the user: **the release PR is theirs to merge** (with a merge commit, so the history stays revertible). Give the PR link. Stop.
+3. On the release branch add the log line `- YYYY-MM-DD release PR opened: <url>`, commit, and push it to the PR branch. Tell the user: **the release PR is theirs to merge** (with a merge commit, so the history stays revertible). Give the PR link. Stop.
 4. On the next "continue the sprint": check `gh pr view release/X.Y.Z --json state`.
    - Not merged → say so and stop.
-   - Merged → `git switch <base_branch> && git pull --ff-only`, `git tag vX.Y.Z`, ask for the go-ahead to push the tag, `git push origin vX.Y.Z`. Then set `Phase: retro` in `plan.md`, log line, commit `sprint NN: released X.Y.Z`, and push that commit (same session go-ahead).
+   - Merged → `git switch <base_branch> && git pull --ff-only`, `git tag vX.Y.Z` on the merge commit, ask for the go-ahead to push the tag, `git push origin vX.Y.Z`. Then set `Phase: retro` in `plan.md`, log line, commit `sprint NN: released X.Y.Z` locally. **Don't push the base branch** (SKILL.md rule 5).
+   - Merged with squash (no merge commit, so `release/X.Y.Z` still shows as unmerged) → tag the squash commit, and delete the local release branch with the user's go-ahead at close-out using `git branch -D`, saying why.
 
 ## 3. Deploy (only if `deploy_command` is set)
 

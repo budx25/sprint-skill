@@ -25,3 +25,9 @@
 
 All 18 scenarios re-run with the finished skill in fresh projects: **18/18 PASS**.
 Observed but not asserted: in 07-plan-no-tags the agent ran on into building and skipped the separate review pass.
+
+## After final review — 2026-12-18
+
+Added 19-nothing-accepted and 20-foreign-release-branch. Tightened 08 (review result required in the log; test run in a detached worktree instead of stash/checkout), 11 (starts on main, asserts HEAD unchanged), 16 (asserts HEAD unchanged), and 06 (checks the plan at its plan-approved commit, since the skill goes straight on to build).
+All 20 scenarios re-run with the fixed skill in fresh projects: **20/20 PASS**.
+Observed but not asserted: in 10-growing the agent first committed story code on the release branch, then moved it to the story branch itself.

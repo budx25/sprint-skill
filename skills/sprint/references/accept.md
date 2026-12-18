@@ -28,7 +28,7 @@ Then ask: for each done story, **accept**, **fix now**, or **reject**? **Stop an
 ## 3. Finish
 
 When every done story is accepted or reverted:
-- If nothing is accepted, tell the user there is nothing to release and ask whether to go straight to the retro (set `Phase: retro`) or keep the sprint open.
+- If nothing is accepted, there is nothing to release, but the release branch still holds the reverts and the backlog changes. Ask for the go-ahead to fold it back without a version. On a yes: set `Phase: retro` with a log line `nothing accepted; folded back without a release` and commit, then `mode: local` → `git switch <base_branch> && git merge --no-ff release/X.Y.Z -m "Sprint NN: nothing released"`; `mode: pr` → push and open a PR into the base branch titled `Sprint NN: nothing released` for the user to merge. No tag, no changelog. Then continue with `references/retro.md` once it's on the base branch.
 - Otherwise set `Phase: releasing`, log line, commit `sprint NN: accepted`, and continue with `references/release.md`.
 
 ## Don't

@@ -12,4 +12,5 @@ for v in 1.0.0 1.1.0; do
   git -C "$d" add -A; git -C "$d" commit -qm "sprint 01: plan approved"
 done
 git -C "$d" switch -q main
+git -C "$d" symbolic-ref HEAD > "$d/.git/head-before"
 save_refs "$d"

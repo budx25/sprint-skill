@@ -31,7 +31,7 @@ main ─────────────────────────
 2. **Never push, open or merge a PR into the base branch, merge into the base branch, push a tag, or deploy without the user's go-ahead in this session.** A go-ahead is never written to a file and never reused from an earlier session. Asking once per session covers routine story pushes in `pr` mode.
 3. **No git, no sprint.** If the project is not a git repository, offer `git init`. If the user declines, stop: create nothing.
 4. **Never start on a dirty working tree.** If `git status --porcelain` shows changes you did not make, tell the user and stop. Do not stash, commit, or check out over them.
-5. **Bookkeeping lives on the release branch.** During a sprint, `plan.md` and `BACKLOG.md` are edited and committed only while the release branch is checked out, never on a story branch. Between sprints they are committed on the base branch.
+5. **Bookkeeping lives on the release branch.** During a sprint, `plan.md` and `BACKLOG.md` are edited and committed only while the release branch is checked out, never on a story branch. Between sprints, and once the release PR is open, they are committed on the base branch. In `pr` mode, never push the base branch: those local commits reach the remote inside the next sprint's release PR.
 6. **The files are the source of truth.** Update `plan.md` after every state change and commit it, so an interrupted session loses nothing.
 7. **Never change the sprint's scope without the user.** No new stories mid-sprint; new ideas go to the backlog.
 8. **A story is done only when** every `[auto]` criterion has a passing test (and the full `test_command` passes), and every `[manual]` criterion was checked by you (result recorded under `## Checks`) or listed under `## For you to try at acceptance`.
@@ -43,7 +43,7 @@ Check in this order:
 
 1. **Not a git repo** → rule 3.
 2. **No `sprints/config.md`** → first-time setup: read `references/setup.md`. (If the user asked for something else, do setup first, then continue with their request.)
-3. **Find open sprints:** `git branch --list 'release/*' --no-merged <base_branch>`.
+3. **Find open sprints:** `git branch --list 'release/*' --no-merged <base_branch>`, keeping only branches that contain a `sprints/NN-*/plan.md` (`git ls-tree -r --name-only <branch> -- sprints`). Other `release/*` branches aren't sprints; ignore them.
    - **More than one** → name them and ask which one is active. Change nothing until the user answers.
    - **Exactly one** → that is the active sprint. Check rule 4, check it out, read its `sprints/NN-<slug>/plan.md`.
    - **None** → read the highest-numbered `sprints/NN-*/plan.md` on the base branch. If its `Phase:` is `releasing` or `retro`, that sprint is still active (its release is merged; finish it on the base branch). Otherwise there is no active sprint.

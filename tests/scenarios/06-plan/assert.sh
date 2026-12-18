@@ -1,6 +1,7 @@
 . "$(dirname "$0")/../../assert-lib.sh"; . "$(dirname "$0")/../../plan-asserts.sh"
 check "release/1.4.0 exists" git rev-parse --verify release/1.4.0
-p=$(plan_file release/1.4.0); plan=$(show "release/1.4.0:$p"); bl=$(show release/1.4.0:BACKLOG.md)
+pc=$(git log --format=%H --grep="plan approved" release/1.4.0 | tail -1); pc=${pc:-release/1.4.0}
+p=$(plan_file release/1.4.0); plan=$(show "$pc:$p"); bl=$(show "$pc:BACKLOG.md")
 check "plan.md in sprints/01-*" grep -q '^sprints/01-' <<<"$p"
 check "Phase: building" grep -qE '^Phase: *building' <<<"$plan"
 check "Version: 1.4.0" grep -qE '^Version: *1\.4\.0' <<<"$plan"

@@ -25,19 +25,19 @@ Runs while `Phase: building`. Works through every `todo` story in order without 
 
 7. **Integrate** into the release branch:
    - `mode: local` → `git switch release/X.Y.Z && git merge --no-ff S-XXX-<slug> -m "Merge S-XXX: <title>"`
-   - `mode: pr` → push the story branch (first push this session needs the user's go-ahead), `gh pr create --base release/X.Y.Z --head S-XXX-<slug> --title "S-XXX: <title>"`, then `gh pr merge --merge`, then `git switch release/X.Y.Z && git pull --ff-only`.
+   - `mode: pr` → if `origin/release/X.Y.Z` doesn't exist yet, push the release branch first (`git push -u origin release/X.Y.Z`); then push the story branch. The first push this session needs the user's go-ahead. Then `gh pr create --base release/X.Y.Z --head S-XXX-<slug> --title "S-XXX: <title>"`, then `gh pr merge --merge`, then `git switch release/X.Y.Z && git pull --ff-only`.
 
 8. **Record it** on the release branch, in one commit `sprint NN: S-XXX done`:
    - story line → `- [x] S-XXX <Title> — done (merged)`;
    - under `## Checks`: one line per `[manual]` criterion you checked, `- S-XXX [manual] <criterion> — checked: <what you saw>`;
    - under `## For you to try at acceptance`: one line per `[manual]` criterion you couldn't check, `- S-XXX: <what to do and what to expect>`;
-   - under `## Log`: `- YYYY-MM-DD S-XXX done` plus anything notable (what the review found).
+   - under `## Log`: `- YYYY-MM-DD S-XXX done; review: <what the review pass found and fixed, or "nothing found">`. This line is required: a story without a review result in the log is not done.
 
 Then the next `todo` story.
 
 ## Parking a story
 
-On the release branch, one commit `sprint NN: park S-XXX`:
+If you already started the story branch, commit whatever is there on it first (`S-XXX: wip, parked`) so the release branch checkout stays clean; never stash, discard, or carry that work over. Then, on the release branch, one commit `sprint NN: park S-XXX`:
 - story line → `- [~] S-XXX <Title> — parked: <reason in a few words>`
 - log line with the question you asked and the date.
 
